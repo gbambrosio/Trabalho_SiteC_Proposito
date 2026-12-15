@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intranet Dunder Mifflin — Filial Scranton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO CORPORATIVO -->
+  <header class="dm-header">
+    <div class="header-container">
+      <div class="logo-box">
+        <div class="dm-logo">DUNDER<br>MIFFLIN</div>
+        <div class="dm-sub">
+          <span class="badge-scranton">FILIAL SCRANTON</span>
+          <small>Intranet Interna • v2.005</small>
+        </div>
+      </div>
+
+      <!-- CONTADOR DE DIAS SEM ACIDENTES -->
+      <div class="safety-widget" title="Supervisionado por Dwight K. Schrute">
+        <div class="safety-info">
+          <span class="safety-label">DIAS SEM ACIDENTES</span>
+          <span class="safety-count" id="safety-days">0</span>
+        </div>
+        <button class="btn-reset-safety" id="btn-reset-safety" title="Reportar incidente no escritório">
+          Zerar ⚠️
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVEGAÇÃO POR ABAS -->
+    <nav class="dm-nav">
+      <div class="nav-container">
+        <button class="nav-tab active" data-tab="recepcao">1. Recepção (Início)</button>
+        <button class="nav-tab" data-tab="trivias">2. Dossiê & Trivias</button>
+        <button class="nav-tab" data-tab="mural">3. Sala de Descanso (Fãs)</button>
+        <button class="nav-tab" data-tab="rh">4. Diretório RH</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-container">
+
+    <!-- ABA 1: RECEPÇÃO -->
+    <section id="tab-recepcao" class="tab-content active">
+      <div class="paper-card welcome-banner">
+        <div class="memo-header">
+          <span>MEMORANDO INTERNO #402</span>
+          <span>PARA: TODOS OS FUNCIONÁRIOS & VISITANTES</span>
+        </div>
+        <h1>"Dunder Mifflin, aqui é a Pam."</h1>
+        <p>Bem-vindo à intranet oficial da filial de Scranton, Pensilvânia. Aqui você encontra arquivos confidenciais de bastidores, testes de aptidão corporativa aprovados pelo Assistente do Gerente Regional e o mural oficial da nossa sala de descanso.</p>
+      </div>
+
+      <div class="grid-two-cols">
+        <!-- GERADOR DE CITAÇÕES -->
+        <div class="paper-card quote-box">
+          <div class="card-tag">GERADOR DE SABEDORIA CORPORATIVA</div>
+          <blockquote id="quote-text">"Às vezes eu começo uma frase e nem sei onde ela vai dar. Só espero encontrá-la no caminho."</blockquote>
+          <div class="quote-meta">
+            <strong id="quote-author">— Michael Scott</strong>
+            <span id="quote-ep">T05E12 • The Duel</span>
+          </div>
+          <button class="btn-primary" id="btn-new-quote">Nova Citação Aleatória 🎲</button>
+        </div>
+
+        <!-- AVISOS DO ESCRITÓRIO -->
+        <div class="paper-card memo-board">
+          <div class="card-tag warning">QUADRO DE AVISOS URGENTES</div>
+          <ul class="memo-list">
+            <li>
+              <strong>🚨 Segurança contra Incêndio:</strong> O treinamento prático desta semana foi suspenso após incidentes com a maçaneta da porta. — <em>D. Schrute</em>
+            </li>
+            <li>
+              <strong>🌶️ Sexta-feira do Chili:</strong> Kevin trará seu famoso chili caseiro. Favor não pisar no carpete perto da recepção.
+            </li>
+            <li>
+              <strong>🏆 Cerimônia do Dundies:</strong> As votações estão abertas na aba <em>Sala de Descanso</em>! Traje: esporte fino (sem tênis branco).
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: DOSSIÊ & TRIVIAS -->
+    <section id="tab-trivias" class="tab-content">
+      <div class="section-header">
+        <h2>Arquivo Confidencial de Bastidores</h2>
+        <div class="filter-group" id="trivia-filters">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="Bastidores">Bastidores</button>
+          <button class="filter-btn" data-filter="Improvisos">Improvisos</button>
+          <button class="filter-btn" data-filter="Elenco">Elenco</button>
+        </div>
+      </div>
+
+      <div class="trivia-grid" id="trivia-container"></div>
+
+      <hr class="section-divider">
+
+      <!-- QUIZ INTERATIVO -->
+      <div class="paper-card quiz-section">
+        <div class="card-tag">AVALIAÇÃO DE DESEMPENHO ANUAL</div>
+        <h2>Quiz: Você sobreviveria a um dia em Scranton?</h2>
+        <p class="subtitle">Responda às 6 perguntas abaixo para descobrir qual cargo você ocuparia na filial.</p>
+
+        <div id="quiz-box">
+          <div class="quiz-progress">
+            <span id="quiz-step">Pergunta 1 de 6</span>
+            <span id="quiz-score-live">Pontos: 0</span>
+          </div>
+          <h3 id="quiz-question">Carregando pergunta...</h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <button class="btn-primary hidden" id="btn-next-question">Próxima Pergunta ➔</button>
+        </div>
+
+        <div id="quiz-result" class="quiz-result hidden">
+          <div class="result-badge" id="result-title">Cargo Alcançado</div>
+          <p id="result-desc"></p>
+          <button class="btn-secondary" id="btn-restart-quiz">Refazer Avaliação</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: SALA DE DESCANSO (COMUNIDADE) -->
+    <section id="tab-mural" class="tab-content">
+      <div class="grid-community">
+        <!-- VOTAÇÃO DUNDIES -->
+        <div class="paper-card dundies-card">
+          <div class="card-tag">🏆 DUNDIES AWARDS — ENQUETE DA SEMANA</div>
+          <h3>Qual foi a melhor pegadinha do Jim no Dwight?</h3>
+          <div id="poll-options" class="poll-list"></div>
+          <small class="poll-footer" id="poll-total">Total de votos computados: 0</small>
+        </div>
+
+        <!-- FORMULÁRIO DE POST-IT -->
+        <div class="paper-card postit-form-card">
+          <div class="card-tag">📌 DEIXE SEU RECADO NO MURAL</div>
+          <form id="postit-form">
+            <div class="form-group">
+              <label for="fan-name">Seu Nome / Apelido</label>
+              <input type="text" id="fan-name" placeholder="Ex: Prison Mike" maxlength="25" required>
+            </div>
+            <div class="form-group">
+              <label for="fan-fav">Episódio ou Personagem Favorito</label>
+              <input type="text" id="fan-fav" placeholder="Ex: Dinner Party (T04E13)" maxlength="35" required>
+            </div>
+            <div class="form-group">
+              <label for="fan-msg">Sua Mensagem ou Citação</label>
+              <textarea id="fan-msg" rows="3" placeholder="Escreva sua frase ou teoria..." maxlength="160" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Cor do Post-it</label>
+              <div class="color-picker">
+                <label><input type="radio" name="note-color" value="yellow" checked> <span class="swatch yellow"></span></label>
+                <label><input type="radio" name="note-color" value="blue"> <span class="swatch blue"></span></label>
+                <label><input type="radio" name="note-color" value="pink"> <span class="swatch pink"></span></label>
+                <label><input type="radio" name="note-color" value="green"> <span class="swatch green"></span></label>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary full-width">Colar no Mural 📌</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- QUADRO DE CORTIÇA -->
+      <div class="corkboard-wrapper">
+        <div class="corkboard-header">
+          <h3>Mural Oficial da Sala de Descanso</h3>
+          <span>Clique no ❤️ para curtir o recado de outro fã</span>
+        </div>
+        <div class="corkboard" id="corkboard"></div>
+      </div>
+    </section>
+
+    <!-- ABA 4: DIRETÓRIO RH -->
+    <section id="tab-rh" class="tab-content">
+      <div class="section-header">
+        <h2>Diretório de Funcionários (Arquivo Toby Flenderson)</h2>
+        <p class="subtitle">Fichas cadastrais e índices de paciência no ambiente de trabalho.</p>
+      </div>
+      <div class="staff-grid" id="staff-container"></div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="dm-footer">
+    <p>Dunder Mifflin Paper Company, Inc. • 1725 Slough Avenue, Scranton, PA</p>
+    <p><small>Projeto de homenagem feito por fãs • "People Person's Paper People"</small></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
